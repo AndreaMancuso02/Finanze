@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Finanza Personale</title>
+    <link rel="stylesheet" href="dashboard-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-section">
+                    <h2>Finanza<span>App</span></h2>
+                    <div class="user-card">
+                        <div class="user-icon">👤</div>
+                        <div class="user-info">
+                            <strong>Utente</strong>
+                        </div>
+                    </div>
+                </div>
+                <button id="btn-logout-mobile" class="logout-icon-mobile" title="Esci">➜</button>
+            </div>
+            <div class="sidebar-bottom">
+                <button id="btn-logout" class="logout-btn">
+                    <span>Esci</span>
+                    <i>➜</i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span>Entrate</span>
+                    <strong id="total-income" class="text-green">€ 0.00</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Uscite</span>
+                    <strong id="total-expense" class="text-red">€ 0.00</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Bilancio</span>
+                    <strong id="total-balance">€ 0.00</strong>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <section class="panel">
+                    <h3>Nuova Operazione</h3>
+                    <form id="transaction-form">
+                        <div class="input-field">
+                            <label>Descrizione</label>
+                            <input type="text" id="description" placeholder="Es. Spesa" required>
+                        </div>
+                        <div class="input-field">
+                            <label>Importo (€)</label>
+                            <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                        </div>
+                        <div class="input-field">
+                            <label>Data</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="input-field">
+                            <label>Tipo</label>
+                            <select id="type">
+                                <option value="expense">Uscita</option>
+                                <option value="income">Entrata</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label>Categoria</label>
+                            <select id="category"></select>
+                        </div>
+                        <button type="submit" class="btn-primary">Registra</button>
+                    </form>
+
+                    <div class="savings-box">
+                        <div class="savings-header">
+                            <span>Salvadanaio Risparmi</span>
+                            <span id="savings-ratio" title="Clicca per cambiare obiettivo">€ 0 / € 1000</span>
+                        </div>
+                        <div class="savings-progress-bar">
+                            <div id="savings-progress-fill" class="savings-progress-fill"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="right-column">
+                    <section class="panel chart-panel">
+                        <h3>Analisi Spese</h3>
+                        <div class="chart-container">
+                            <canvas id="expenseChart"></canvas>
+                        </div>
+                    </section>
+
+                    <section class="panel history-panel">
+                        <h3>Storico Movimenti</h3>
+                        <div class="filter-bar">
+                            <label>Mese:</label>
+                            <input type="month" id="month-filter">
+                            <label style="margin-left: 10px;">Anno:</label>
+                            <select id="year-filter" style="width: auto; margin-bottom: 0; padding: 5px;"></select>
+                        </div>
+                        <div class="history-columns">
+                            <div class="history-column">
+                                <h4 class="text-green">Entrate</h4>
+                                <div id="income-list" class="list-container"></div>
+                            </div>
+                            <div class="history-column">
+                                <h4 class="text-red">Uscite</h4>
+                                <div id="expense-list" class="list-container"></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="delete-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Conferma Eliminazione</h3>
+            <p>Vuoi davvero eliminare questo movimento?</p>
+            <div id="delete-summary" class="delete-summary"></div>
+            <div class="modal-buttons">
+                <button id="cancel-delete" class="btn-secondary">Annulla</button>
+                <button id="confirm-delete" class="btn-danger">Elimina</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="logout-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Conferma Uscita</h3>
+            <p>Sei sicuro di voler effettuare il logout?</p>
+            <div class="modal-buttons" style="margin-top: 20px;">
+                <button id="cancel-logout" class="btn-secondary">Annulla</button>
+                <button id="confirm-logout" class="btn-danger">Esci</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="savings-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Nuovo Obiettivo</h3>
+            <p>Inserisci l'importo che desideri risparmiare:</p>
+            <input type="number" id="new-savings-input" placeholder="Es. 2000" style="margin-top: 15px;">
+            <div class="modal-buttons">
+                <button id="cancel-savings" class="btn-secondary">Annulla</button>
+                <button id="confirm-savings" class="btn-primary" style="padding: 10px 20px; width: auto;">Salva</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="dashboard-script.js"></script>
+</body>
+</html>

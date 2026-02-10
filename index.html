@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Finanza Personale</title>
+    <link rel="stylesheet" href="login-style.css">
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="split-container" id="main-container">
+            <div class="overlay-container">
+                <div class="overlay">
+                    <div class="overlay-panel overlay-left">
+                        <h2>Già uno di noi?</h2>
+                        <p>Accedi per gestire le tue finanze.</p>
+                        <button class="ghost-btn" id="signIn">Accedi</button>
+                    </div>
+                    <div class="overlay-panel overlay-right">
+                        <h2>Benvenuto!</h2>
+                        <p>Inizia a gestire i tuoi risparmi oggi.</p>
+                        <button class="ghost-btn" id="signUp">Registrati</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="forms-wrapper">
+                <div class="form-box login-box">
+                    <form id="login-form">
+                        <h1>Accedi</h1>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="esempio@mail.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="Inserisci password" required>
+                        </div>
+                        <button type="submit" class="btn-main">Login</button>
+                    </form>
+                </div>
+                <div class="form-box signup-box">
+                    <form id="signup-form">
+                        <h1>Registrati</h1>
+                        <div class="input-group">
+                            <label>Nome</label>
+                            <input type="text" placeholder="Nome Cognome" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="esempio@mail.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="Minimo 6 caratteri" required>
+                        </div>
+                        <button type="submit" class="btn-main">Crea Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="login-message" class="message"></div>
+    <script type="module" src="login-script.js"></script>
+</body>
+</html>
